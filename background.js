@@ -60,3 +60,11 @@ chrome.runtime.onMessage.addListener((msg, _sender, responder) => {
     .catch(() => responder({ ok: false, status: 0 }));
   return true;
 });
+
+// Las reglas se registran al instalar o recargar: declaradas en el manifest, Chrome las indexa dentro de la carpeta
+// de la extensión y en algunos equipos eso impide cargarla («Internal error while parsing rules»).
+chrome.runtime.onInstalled.addListener(async () => {
+  const addRules = await (await fetch(chrome.runtime.getURL('reglas/embebido.json'))).json();
+  const previas = await chrome.declarativeNetRequest.getDynamicRules();
+  await chrome.declarativeNetRequest.updateDynamicRules({ removeRuleIds: previas.map(r => r.id), addRules });
+});
