@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "Formed - Chatwoot en Reservo",
+  "version": "1.9.0",
+  "description": "Cambia «Agentes IA» del panel de Reservo por Chatwoot y lo abre embebido (bandeja.formedchile.cl). Chrome y Safari.",
+  "permissions": [
+    "declarativeNetRequest",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://reservo.cl/*",
+    "https://*.reservo.cl/*",
+    "https://bandeja.formedchile.cl/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "permitir_embebido",
+        "enabled": true,
+        "path": "reglas/embebido.json"
+      }
+    ]
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://reservo.cl/*",
+        "https://*.reservo.cl/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://bandeja.formedchile.cl/*"
+      ],
+      "js": [
+        "bandeja.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_start"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+/* Oculta «Agentes IA» desde el primer pintado hasta que se cambia por Chatwoot (content.js agrega html.formed-listo). */
+html:not(.formed-listo) a[href*="/agendapro/agentes_ia"]:not([data-formed-chatwoot]) {
+  visibility: hidden !important;
+}
+
+#formed-chatwoot-panel {
+  position: fixed;
+  left: -200vw;
+  width: 100%;
+  top: 0;
+  bottom: 0;
+  z-index: 2147483000;
+  background: #fff;
+  visibility: hidden;
+}
+#formed-chatwoot-panel.formed-abierto {
+  left: 0;
+  right: 0;
+  visibility: visible;
+}
+#formed-chatwoot-panel iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.formed-chatwoot-icono { display: inline-block; flex: none; }
+
+/* Seleccionado: igual que los demás botones de Reservo (recuadro blanco, icono y texto azul oscuro). */
+.formed-activo {
+  background-color: #f9fafb !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+  border-radius: 6px !important;
+  opacity: 1 !important;
+}
+.formed-activo, .formed-activo * { color: #075985 !important; opacity: 1 !important; }
+.formed-activo svg { stroke: #075985 !important; }
+.formed-activo svg [stroke]:not([stroke="none"]) { stroke: #075985 !important; }
+.formed-activo img { filter: none !important; }
+/* El botón que estaba seleccionado antes vuelve al estilo normal mientras Chatwoot está abierto. */
+.formed-desactivado { background-color: transparent !important; }
+.formed-desactivado, .formed-desactivado * { color: #fff !important; }
+.formed-desactivado svg { stroke: #fff !important; }
+.formed-desactivado svg[stroke]:not([stroke="none"]),
+.formed-desactivado svg [stroke]:not([stroke="none"]) { stroke: #fff !important; }
+.formed-desactivado svg [fill]:not([fill="none"]) { fill: #fff !important; }
+.formed-desactivado img { filter: brightness(0) invert(1) !important; }
+
+/* Aviso cuando Chatwoot no responde (502, caído o reiniciando). */
+#formed-chatwoot-error {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px;
+  background: #f9fafb;
+  color: #075985;
+  font: 16px/1.45 system-ui, sans-serif;
+  text-align: center;
+}
+#formed-chatwoot-error.formed-visible { display: flex; }
+#formed-chatwoot-error strong { font-size: 20px; }
+#formed-chatwoot-error button {
+  margin-top: 6px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 6px;
+  background: #0369a1;
+  color: #fff;
+  font: 600 15px system-ui, sans-serif;
+  cursor: pointer;
+}
+
+/* Con Chatwoot abierto, la página de Reservo de atrás no se desplaza (sin barras de scroll propias). */
+html.formed-chatwoot-abierto, html.formed-chatwoot-abierto body { overflow: hidden !important; }
+
+/* Sin borde negro de foco al pulsar el botón. */
+a[data-formed-chatwoot]:focus, a[data-formed-chatwoot]:focus-visible { outline: none !important; box-shadow: none !important; }
